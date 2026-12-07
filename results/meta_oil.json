@@ -1,0 +1,91 @@
+{
+  "n": 458,
+  "umap": {
+    "n_neighbors": 15,
+    "min_dist": 0.1,
+    "random_state": 42
+  },
+  "views": {
+    "clip": {
+      "name": "CLIP（原始）",
+      "ari_k5": 0.158,
+      "ami_k5": 0.237,
+      "ari_k3": 0.368,
+      "genre_ami_k5": 0.559,
+      "nn_same_period": 0.684,
+      "dr": {
+        "umap": {
+          "trust5": 0.977,
+          "keep5": 0.541,
+          "same2d": 0.671
+        },
+        "tsne": {
+          "trust5": 0.983,
+          "keep5": 0.638,
+          "same2d": 0.664
+        },
+        "pca": {
+          "trust5": 0.828,
+          "keep5": 0.139,
+          "same2d": 0.437,
+          "var2": 0.226
+        }
+      },
+      "dr_same50": 0.684
+    },
+    "csd": {
+      "name": "CSD（原始）",
+      "ari_k5": 0.219,
+      "ami_k5": 0.365,
+      "ari_k3": 0.363,
+      "genre_ami_k5": 0.237,
+      "nn_same_period": 0.701,
+      "dr": {
+        "umap": {
+          "trust5": 0.951,
+          "keep5": 0.448,
+          "same2d": 0.669
+        },
+        "tsne": {
+          "trust5": 0.976,
+          "keep5": 0.558,
+          "same2d": 0.693
+        },
+        "pca": {
+          "trust5": 0.811,
+          "keep5": 0.092,
+          "same2d": 0.464,
+          "var2": 0.267
+        }
+      },
+      "dr_same50": 0.701
+    },
+    "fus": {
+      "name": "CSD＋DINOv3（LEACE 去干擾後平衡串接）",
+      "ari_k5": 0.215,
+      "ami_k5": 0.34,
+      "ari_k3": 0.514,
+      "genre_ami_k5": 0.046,
+      "nn_same_period": 0.703,
+      "dr": {
+        "umap": {
+          "trust5": 0.946,
+          "keep5": 0.51,
+          "same2d": 0.663
+        },
+        "tsne": {
+          "trust5": 0.955,
+          "keep5": 0.589,
+          "same2d": 0.691
+        },
+        "pca": {
+          "trust5": 0.769,
+          "keep5": 0.1,
+          "same2d": 0.499,
+          "var2": 0.194
+        }
+      },
+      "dr_same50": 0.703
+    }
+  }
+}

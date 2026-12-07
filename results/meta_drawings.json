@@ -1,0 +1,159 @@
+{
+  "n": 635,
+  "n_sketchbook": 193,
+  "umap": {
+    "n_neighbors": 15,
+    "min_dist": 0.1,
+    "random_state": 42
+  },
+  "views": {
+    "clip": {
+      "name": "CLIP（原始）",
+      "ari_k5": 0.106,
+      "ami_k5": 0.17,
+      "ari_k3": 0.133,
+      "sketchbook_ami_k5": 0.185,
+      "kind_ami_k5": 0.048,
+      "nn_same_period": 0.751,
+      "nn_same_period_no_sb": 0.727,
+      "auvers_nn_same": 0.732,
+      "auvers_nn_same_no_sb": 0.345,
+      "dr": {
+        "umap": {
+          "trust5": 0.962,
+          "keep5": 0.449,
+          "same2d": 0.705
+        },
+        "tsne": {
+          "trust5": 0.981,
+          "keep5": 0.568,
+          "same2d": 0.722
+        },
+        "pca": {
+          "trust5": 0.843,
+          "keep5": 0.101,
+          "same2d": 0.441,
+          "var2": 0.254
+        }
+      },
+      "dr_same50": 0.751
+    },
+    "csd": {
+      "name": "CSD（原始）",
+      "ari_k5": 0.34,
+      "ami_k5": 0.327,
+      "ari_k3": 0.209,
+      "sketchbook_ami_k5": 0.297,
+      "kind_ami_k5": 0.059,
+      "nn_same_period": 0.806,
+      "nn_same_period_no_sb": 0.787,
+      "auvers_nn_same": 0.808,
+      "auvers_nn_same_no_sb": 0.52,
+      "dr": {
+        "umap": {
+          "trust5": 0.979,
+          "keep5": 0.474,
+          "same2d": 0.772
+        },
+        "tsne": {
+          "trust5": 0.985,
+          "keep5": 0.589,
+          "same2d": 0.796
+        },
+        "pca": {
+          "trust5": 0.812,
+          "keep5": 0.102,
+          "same2d": 0.53,
+          "var2": 0.231
+        }
+      },
+      "dr_same50": 0.806
+    },
+    "fus": {
+      "name": "CSD＋DINOv3（平衡串接）",
+      "ari_k5": 0.228,
+      "ami_k5": 0.237,
+      "ari_k3": 0.161,
+      "sketchbook_ami_k5": 0.262,
+      "kind_ami_k5": 0.048,
+      "nn_same_period": 0.818,
+      "nn_same_period_no_sb": 0.782,
+      "auvers_nn_same": 0.81,
+      "auvers_nn_same_no_sb": 0.47
+    },
+    "csd_k": {
+      "name": "CSD（LEACE 去媒材）",
+      "ari_k5": 0.232,
+      "ami_k5": 0.248,
+      "ari_k3": 0.156,
+      "sketchbook_ami_k5": 0.238,
+      "kind_ami_k5": 0.004,
+      "nn_same_period": 0.792,
+      "nn_same_period_no_sb": 0.769,
+      "auvers_nn_same": 0.788,
+      "auvers_nn_same_no_sb": 0.545,
+      "dr": {
+        "umap": {
+          "trust5": 0.971,
+          "keep5": 0.463,
+          "same2d": 0.762
+        },
+        "tsne": {
+          "trust5": 0.978,
+          "keep5": 0.573,
+          "same2d": 0.757
+        },
+        "pca": {
+          "trust5": 0.783,
+          "keep5": 0.092,
+          "same2d": 0.418,
+          "var2": 0.213
+        }
+      },
+      "dr_same50": 0.792
+    },
+    "csd_ks": {
+      "name": "CSD（LEACE 去媒材＋速寫本）",
+      "ari_k5": 0.171,
+      "ami_k5": 0.191,
+      "ari_k3": 0.085,
+      "sketchbook_ami_k5": 0.029,
+      "kind_ami_k5": 0.001,
+      "nn_same_period": 0.687,
+      "nn_same_period_no_sb": 0.745,
+      "auvers_nn_same": 0.537,
+      "auvers_nn_same_no_sb": 0.545,
+      "dr": {
+        "umap": {
+          "trust5": 0.946,
+          "keep5": 0.407,
+          "same2d": 0.603
+        },
+        "tsne": {
+          "trust5": 0.964,
+          "keep5": 0.529,
+          "same2d": 0.658
+        },
+        "pca": {
+          "trust5": 0.785,
+          "keep5": 0.078,
+          "same2d": 0.384,
+          "var2": 0.232
+        }
+      },
+      "dr_same50": 0.687
+    },
+    "fus_ks": {
+      "name": "CSD＋DINOv3（LEACE 去媒材＋速寫本後平衡串接）",
+      "ari_k5": 0.094,
+      "ami_k5": 0.131,
+      "ari_k3": 0.094,
+      "sketchbook_ami_k5": 0.023,
+      "kind_ami_k5": 0.001,
+      "nn_same_period": 0.713,
+      "nn_same_period_no_sb": 0.764,
+      "auvers_nn_same": 0.545,
+      "auvers_nn_same_no_sb": 0.5
+    }
+  }
+}
