@@ -1,0 +1,9 @@
+numpy
+pandas
+scipy
+scikit-learn
+umap-learn
+pillow
+matplotlib
+# 只有 turtle_vg.py、turtle_boot.py 需要
+torch

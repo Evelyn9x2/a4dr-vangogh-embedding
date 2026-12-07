@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+# 資料與輸出不放進 repo
+results/*/
+site/
+thumbs/
+thumbs_d/
