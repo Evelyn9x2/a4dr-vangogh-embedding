@@ -31,7 +31,38 @@
           "var2": 0.226
         }
       },
-      "dr_same50": 0.684
+      "dr_same50": 0.684,
+      "flow": [
+        {
+          "from": "dutch",
+          "to": "paris",
+          "ot_dist": 29.573,
+          "ot_rel": 0.69,
+          "same_cluster": 0.375
+        },
+        {
+          "from": "paris",
+          "to": "arles",
+          "ot_dist": 25.925,
+          "ot_rel": 0.612,
+          "same_cluster": 0.511
+        },
+        {
+          "from": "arles",
+          "to": "saint_remy",
+          "ot_dist": 23.356,
+          "ot_rel": 0.589,
+          "same_cluster": 0.67
+        },
+        {
+          "from": "saint_remy",
+          "to": "auvers",
+          "ot_dist": 22.626,
+          "ot_rel": 0.625,
+          "same_cluster": 0.884
+        }
+      ],
+      "ari_k5_seed10": 0.159
     },
     "csd": {
       "name": "CSD（原始）",
@@ -58,7 +89,38 @@
           "var2": 0.267
         }
       },
-      "dr_same50": 0.701
+      "dr_same50": 0.701,
+      "flow": [
+        {
+          "from": "dutch",
+          "to": "paris",
+          "ot_dist": 33.092,
+          "ot_rel": 0.705,
+          "same_cluster": 0.171
+        },
+        {
+          "from": "paris",
+          "to": "arles",
+          "ot_dist": 28.455,
+          "ot_rel": 0.643,
+          "same_cluster": 0.37
+        },
+        {
+          "from": "arles",
+          "to": "saint_remy",
+          "ot_dist": 24.226,
+          "ot_rel": 0.594,
+          "same_cluster": 0.686
+        },
+        {
+          "from": "saint_remy",
+          "to": "auvers",
+          "ot_dist": 23.573,
+          "ot_rel": 0.624,
+          "same_cluster": 0.745
+        }
+      ],
+      "ari_k5_seed10": 0.218
     },
     "fus": {
       "name": "CSD＋DINOv3（LEACE 去干擾後平衡串接）",
@@ -85,7 +147,38 @@
           "var2": 0.194
         }
       },
-      "dr_same50": 0.703
+      "dr_same50": 0.703,
+      "flow": [
+        {
+          "from": "dutch",
+          "to": "paris",
+          "ot_dist": 1.816,
+          "ot_rel": 0.74,
+          "same_cluster": 0.213
+        },
+        {
+          "from": "paris",
+          "to": "arles",
+          "ot_dist": 1.682,
+          "ot_rel": 0.696,
+          "same_cluster": 0.337
+        },
+        {
+          "from": "arles",
+          "to": "saint_remy",
+          "ot_dist": 1.484,
+          "ot_rel": 0.66,
+          "same_cluster": 0.666
+        },
+        {
+          "from": "saint_remy",
+          "to": "auvers",
+          "ot_dist": 1.455,
+          "ot_rel": 0.69,
+          "same_cluster": 0.861
+        }
+      ],
+      "ari_k5_seed10": 0.246
     }
   }
 }

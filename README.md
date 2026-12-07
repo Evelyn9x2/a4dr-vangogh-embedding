@@ -10,7 +10,7 @@
 |---|---|
 | `code/` | 產生網頁資料與研究數字的 Python 程式 |
 | `figures/` | 作業 3.4 比較圖的繪圖程式；`png/` 是輸出的四張圖 |
-| `results/` | 網頁使用的指標（`meta_oil.json`、`meta_drawings.json`）與降維比較的指標（`dr_metrics.csv`） |
+| `results/` | 網頁使用的指標（`meta_oil.json`、`meta_drawings.json`）、降維比較的指標（`dr_metrics.csv`）、風格流的指標（`flow_metrics.csv`），以及素描 TURTLE 的結果（`turtle_drw_sweep.csv`、`turtle_drw_boot.csv`，由執行紀錄整理，小數 3 位） |
 
 ## 流程
 
@@ -20,7 +20,8 @@
 4. **合併**：CSD 與 DINOv3 各自縮放到相同的平均長度後並排。
 5. **分群與近鄰**：K-means k=5（對應五期）與 k=3（對應三大階段），以及 cosine 相似度的前 5 近鄰。
 6. **降維（只用來畫圖）**：t-SNE（網頁預設）、UMAP、PCA。
-7. **網頁**：D3 v7。
+7. **風格流**：參考 Stylistic Flows（Ma et al., ICCV 2025），在 50 維表示上對相鄰兩期求最佳傳輸（精簡版，不訓練生成模型）。
+8. **網頁**：D3 v7。
 
 ## 程式
 
@@ -31,13 +32,16 @@
 | `code/export_drawings.py` | 產生線條素描的網頁資料（`drawings.csv`、`meta_drawings.json`、縮圖） | 網頁資料 |
 | `code/dr_compare.py` | 計算 PCA、t-SNE、UMAP 的 2D 座標與 trustworthiness、近鄰保留等指標 | 網頁資料、3.3、3.4 |
 | `code/merge_dr.py` | 把 `dr_compare.py` 的結果併進網頁資料 | 網頁資料 |
+| `code/flow_ot.py` | 風格流：相鄰兩期的最佳傳輸（Sinkhorn） | 網頁資料、3.4 |
+| `code/merge_flow.py` | 把 `flow_ot.py` 的結果併進網頁資料 | 網頁資料 |
 | `code/turtle_vg.py` | TURTLE 分群（依論文重寫的精簡版）的參數掃描 | 3.4 |
 | `code/turtle_boot.py` | TURTLE 重點設定的配對 bootstrap 檢定 | 3.4 |
+| `code/turtle_drw.py` | 素描的 TURTLE：參數掃描與配對 bootstrap（干擾因素為媒材與速寫本） | 3.4 |
 | `code/stats_bootstrap.py` | K-means 各設定的配對 bootstrap 檢定、穩定度、混淆矩陣 | 3.4 |
 | `code/macro3.py` | 三大階段（k=3）的評估 | 3.4 |
 | `figures/fig1_2_views.py` | 比較圖 1、2：各視圖的 t-SNE 投影 | 3.4 |
 | `figures/fig3_dr_methods.py` | 比較圖 3：LEACE 去干擾後的表示法在三種降維下的投影 | 3.4 |
-| `figures/fig4_turtle_kmeans.py` | 比較圖 4：K-means 與 TURTLE 的分群比較 | 3.4 |
+| `figures/fig4_turtle_kmeans.py` | 比較圖 4：K-means 與 TURTLE 的分群比較（上排油畫、下排素描） | 3.4 |
 
 ## 執行方式
 
@@ -48,9 +52,11 @@ uv run --no-project --with numpy,pandas,scipy,scikit-learn,umap-learn,pillow pyt
 uv run --no-project --with numpy,pandas,scipy,scikit-learn,umap-learn,pillow python export_drawings.py
 uv run --no-project --with numpy,pandas,scipy,scikit-learn,umap-learn,pillow python dr_compare.py
 python merge_dr.py <dr_compare 輸出資料夾> <網站資料夾>
+uv run --no-project --with numpy,pandas,scipy,scikit-learn,umap-learn,pillow python flow_ot.py
+python merge_flow.py <flow 輸出資料夾> <網站資料夾>
 ```
 
-TURTLE 的兩支程式另外需要 `torch`。繪圖程式需要 `matplotlib` 與中文字型（預設 Noto Sans CJK TC）：
+TURTLE 的三支程式（`turtle_vg.py`、`turtle_boot.py`、`turtle_drw.py`）另外需要 `torch`。繪圖程式需要 `matplotlib` 與中文字型（預設 Noto Sans CJK TC）：
 
 ```sh
 python figures/fig1_2_views.py <網站資料夾> figures/png
@@ -66,7 +72,7 @@ python figures/fig4_turtle_kmeans.py <網站資料夾> figures/png
 
 ## 結果摘要
 
-網頁使用的 K-means 結果（50 維表示，單一隨機種子）：
+網頁使用的 K-means 結果（50 維表示，單一隨機種子；換種子會變動，10 個種子平均如油畫 LEACE 去題材後合併為 0.246、素描 CSD 去媒材＋速寫本為 0.127）：
 
 | 資料 | 視圖 | 五期 ARI | 三大階段 ARI | 干擾 AMI |
 |---|---|---|---|---|
@@ -86,6 +92,17 @@ python figures/fig4_turtle_kmeans.py <網站資料夾> figures/png
 | UMAP | 0.962 | 47% | 69% |
 | PCA | 0.804 | 10% | 45% |
 
+K-means 與 TURTLE（研究結果，10 個種子平均；五期 ARI／三大階段 ARI）：
+
+| 資料 | 表示法 | K-means | TURTLE |
+|---|---|---|---|
+| 油畫 | CSD（原始） | 0.218／0.364 | 0.217／0.376 |
+| 油畫 | CSD＋DINOv3（LEACE 去題材後合併） | 0.246／0.525 | **0.278**／0.291 |
+| 素描 | CSD（原始） | **0.340**／0.212 | 0.311／0.226 |
+| 素描 | CSD（LEACE 去媒材＋速寫本） | 0.127／0.085 | 0.133／0.077 |
+
+TURTLE 只在油畫五期較好；它傾向把各群分得差不多大，在件數不平均的油畫三大階段與素描都沒有比 K-means 好。
+
 ![比較圖 1](figures/png/fig1_oil_views.png)
 ![比較圖 2](figures/png/fig2_drawings_views.png)
 ![比較圖 3](figures/png/fig3_dr_methods.png)
@@ -96,4 +113,5 @@ python figures/fig4_turtle_kmeans.py <網站資料夾> figures/png
 - LEACE：Belrose et al., "LEACE: Perfect linear concept erasure in closed form", NeurIPS 2023。
 - TURTLE：Gadetsky et al., "Let Go of Your Labels with Unsupervised Transfer", ICML 2024。本 repo 的版本是依論文重寫的精簡版，不是官方程式。
 - CSD：Somepalli et al., "Measuring Style Similarity in Diffusion Models", 2024。
+- Stylistic Flows：Ma et al., "Stochastic Interpolants for Revealing Stylistic Flows across the History of Art", ICCV 2025。本 repo 的風格流只參考其想法，用相鄰兩期的最佳傳輸做精簡版。
 - 程式由 Claude（Anthropic）協助撰寫，經本人執行與驗證；詳見作業繳交檔的 AI 使用紀錄。

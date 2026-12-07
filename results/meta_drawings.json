@@ -36,7 +36,37 @@
           "var2": 0.254
         }
       },
-      "dr_same50": 0.751
+      "dr_same50": 0.751,
+      "flow": [
+        {
+          "from": "dutch",
+          "to": "paris",
+          "ot_dist": 26.511,
+          "ot_rel": 0.605,
+          "same_cluster": 0.449
+        },
+        {
+          "from": "paris",
+          "to": "arles",
+          "ot_dist": 31.423,
+          "ot_rel": 0.806,
+          "same_cluster": 0.193
+        },
+        {
+          "from": "arles",
+          "to": "saint_remy",
+          "ot_dist": 26.447,
+          "ot_rel": 0.706,
+          "same_cluster": 0.447
+        },
+        {
+          "from": "saint_remy",
+          "to": "auvers",
+          "ot_dist": 26.859,
+          "ot_rel": 0.69,
+          "same_cluster": 0.374
+        }
+      ]
     },
     "csd": {
       "name": "CSD（原始）",
@@ -67,7 +97,38 @@
           "var2": 0.231
         }
       },
-      "dr_same50": 0.806
+      "dr_same50": 0.806,
+      "flow": [
+        {
+          "from": "dutch",
+          "to": "paris",
+          "ot_dist": 27.419,
+          "ot_rel": 0.593,
+          "same_cluster": 0.467
+        },
+        {
+          "from": "paris",
+          "to": "arles",
+          "ot_dist": 37.719,
+          "ot_rel": 0.815,
+          "same_cluster": 0.111
+        },
+        {
+          "from": "arles",
+          "to": "saint_remy",
+          "ot_dist": 31.708,
+          "ot_rel": 0.714,
+          "same_cluster": 0.632
+        },
+        {
+          "from": "saint_remy",
+          "to": "auvers",
+          "ot_dist": 28.029,
+          "ot_rel": 0.672,
+          "same_cluster": 0.372
+        }
+      ],
+      "ari_k5_seed10": 0.34
     },
     "fus": {
       "name": "CSD＋DINOv3（平衡串接）",
@@ -79,7 +140,8 @@
       "nn_same_period": 0.818,
       "nn_same_period_no_sb": 0.782,
       "auvers_nn_same": 0.81,
-      "auvers_nn_same_no_sb": 0.47
+      "auvers_nn_same_no_sb": 0.47,
+      "ari_k5_seed10": 0.205
     },
     "csd_k": {
       "name": "CSD（LEACE 去媒材）",
@@ -110,7 +172,37 @@
           "var2": 0.213
         }
       },
-      "dr_same50": 0.792
+      "dr_same50": 0.792,
+      "flow": [
+        {
+          "from": "dutch",
+          "to": "paris",
+          "ot_dist": 26.336,
+          "ot_rel": 0.603,
+          "same_cluster": 0.436
+        },
+        {
+          "from": "paris",
+          "to": "arles",
+          "ot_dist": 30.206,
+          "ot_rel": 0.741,
+          "same_cluster": 0.336
+        },
+        {
+          "from": "arles",
+          "to": "saint_remy",
+          "ot_dist": 25.913,
+          "ot_rel": 0.654,
+          "same_cluster": 0.552
+        },
+        {
+          "from": "saint_remy",
+          "to": "auvers",
+          "ot_dist": 25.869,
+          "ot_rel": 0.643,
+          "same_cluster": 0.345
+        }
+      ]
     },
     "csd_ks": {
       "name": "CSD（LEACE 去媒材＋速寫本）",
@@ -141,7 +233,38 @@
           "var2": 0.232
         }
       },
-      "dr_same50": 0.687
+      "dr_same50": 0.687,
+      "flow": [
+        {
+          "from": "dutch",
+          "to": "paris",
+          "ot_dist": 24.486,
+          "ot_rel": 0.6,
+          "same_cluster": 0.409
+        },
+        {
+          "from": "paris",
+          "to": "arles",
+          "ot_dist": 28.465,
+          "ot_rel": 0.717,
+          "same_cluster": 0.204
+        },
+        {
+          "from": "arles",
+          "to": "saint_remy",
+          "ot_dist": 24.416,
+          "ot_rel": 0.631,
+          "same_cluster": 0.662
+        },
+        {
+          "from": "saint_remy",
+          "to": "auvers",
+          "ot_dist": 22.603,
+          "ot_rel": 0.601,
+          "same_cluster": 0.504
+        }
+      ],
+      "ari_k5_seed10": 0.127
     },
     "fus_ks": {
       "name": "CSD＋DINOv3（LEACE 去媒材＋速寫本後平衡串接）",
@@ -153,7 +276,8 @@
       "nn_same_period": 0.713,
       "nn_same_period_no_sb": 0.764,
       "auvers_nn_same": 0.545,
-      "auvers_nn_same_no_sb": 0.5
+      "auvers_nn_same_no_sb": 0.5,
+      "ari_k5_seed10": 0.107
     }
   }
 }
